@@ -10,12 +10,13 @@ Setelah mengikuti materi, mahasiswa diharapkan mampu:
 - merancang resource, endpoint, HTTP method, serta format request dan response;
 - membuat API menggunakan Node.js dan Express;
 - mengimplementasikan operasi CRUD, validasi input, dan kode status HTTP;
+- melindungi API dengan API key, Basic Auth, dan JWT, serta mengatur hak akses berdasarkan role;
 - menguji endpoint dan memeriksa respons menggunakan Postman;
 - memahami alur integrasi payment gateway Midtrans dengan memperhatikan keamanan transaksi.
 
 ## Contoh project
 
-Repository ini berisi dua contoh API mahasiswa yang dapat dipelajari secara berurutan:
+Repository ini berisi empat contoh project yang dapat dipelajari secara berurutan:
 
 ### `01.rest-mahasiswa`
 
@@ -29,9 +30,21 @@ Contoh CRUD API yang lebih lengkap menggunakan Node.js, Express, dan PostgreSQL.
 
 Route API menggunakan prefix `/api/mahasiswa` dan mendukung `GET /`, `GET /:id`, `POST /`, `PUT /:id`, `PATCH /:id`, dan `DELETE /:id`. Route DELETE saat ini melakukan **hard delete**; repository memiliki method soft delete, tetapi belum dihubungkan ke route. Petunjuk setup PostgreSQL, struktur folder, konfigurasi, dan pengujian Postman tersedia di [README 02.crud-api-mahasiswa](./02.crud-api-mahasiswa/README.md).
 
+### `03.demo-api-key`
+
+Contoh sederhana untuk melindungi endpoint menggunakan middleware Express. Route `/api/laporan` dilindungi API key melalui header `X-API-Key`, sedangkan `/api/internal` dilindungi Basic Auth. Contoh ini memperkenalkan cara middleware menolak request yang tidak sah dengan status `401 Unauthorized`.
+
+Petunjuk menjalankan server, konfigurasi `.env`, dan pengujian dengan Postman atau curl tersedia di [README 03.demo-api-key](./03.demo-api-key/README.md).
+
+### `04.demo-otentikasi-otorisasi`
+
+Contoh API mahasiswa dengan otentikasi JWT dan otorisasi berdasarkan role (admin, dosen, dan mahasiswa). Project ini mencakup register dan login, hash password dengan bcrypt, pemeriksaan kepemilikan data, pembatasan percobaan login, serta tes otomatis. Data disimpan sementara di memori, sehingga tidak memerlukan database.
+
+Petunjuk instalasi, akun bawaan, daftar hak akses, dan langkah pengujian tersedia di [README 04.demo-otentikasi-otorisasi](./04.demo-otentikasi-otorisasi/README.md).
+
 ## Membuat dan mengimplementasikan API
 
-Pembuatan API dimulai dengan mengenali kebutuhan aplikasi dan data yang akan dikelola. Setelah itu, tentukan resource dan endpoint, pilih HTTP method yang sesuai, lalu tetapkan bentuk request, response, dan status HTTP. Contoh-contoh di atas memperlihatkan tahapan dari API sederhana dengan penyimpanan sementara hingga CRUD API dengan database relasional.
+Pembuatan API dimulai dengan mengenali kebutuhan aplikasi dan data yang akan dikelola. Setelah itu, tentukan resource dan endpoint, pilih HTTP method yang sesuai, lalu tetapkan bentuk request, response, dan status HTTP. Contoh-contoh di atas memperlihatkan tahapan dari API sederhana dengan penyimpanan sementara hingga CRUD API dengan database relasional, lalu cara melindungi API dengan otentikasi dan otorisasi.
 
 ## Integrasi payment gateway Midtrans
 
